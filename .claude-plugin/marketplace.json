@@ -1,0 +1,14 @@
+{
+  "name": "claude-bits",
+  "description": "Mods for Claude Code.",
+  "owner": {
+    "name": "yukinakanaka"
+  },
+  "plugins": [
+    {
+      "name": "link-pins",
+      "source": "./link-pins",
+      "description": "A shared list of the links that matter right now: PRs, Jira issues, Slack threads and docs."
+    }
+  ]
+}

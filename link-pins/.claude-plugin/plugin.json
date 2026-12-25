@@ -1,0 +1,39 @@
+{
+  "name": "link-pins",
+  "version": "0.1.0",
+  "description": "A list of the links that matter right now (PRs, Jira issues, Slack threads, docs), one per agent or shared: a side pane, a link tool for the model and a /link-pins command, all on a JSON file.",
+  "license": "MIT",
+  "keywords": [
+    "links",
+    "bookmarks",
+    "pane",
+    "multi-session"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "dataFile": {
+      "type": "string",
+      "title": "Data file",
+      "description": "Path of the JSON file. ~ is your home folder and {owner} this session's owner, so the default gives each agent its own list; a path without {owner} is one list every session shares. The LINK_PINS_FILE environment variable overrides it.",
+      "default": "~/.claude/link-pins/{owner}.json"
+    },
+    "owner": {
+      "type": "string",
+      "title": "Owner",
+      "description": "Who this session is, for {owner} in the data file. The LINK_PINS_OWNER or TODO_BOARD_OWNER environment variable overrides it; left empty, the working folder's name is used.",
+      "default": ""
+    },
+    "pollSeconds": {
+      "type": "number",
+      "title": "Reload every (seconds)",
+      "description": "How often the pane re-reads the file to pick up changes from other sessions.",
+      "default": 3
+    },
+    "customKinds": {
+      "type": "string",
+      "title": "Extra sections",
+      "description": "Your own headings, as \"Label=text in the URL\" pairs separated by commas, e.g. \"Datadog=datadoghq.com, AWS=console.aws.amazon.com\". They are checked before the built-in ones and shown first.",
+      "default": ""
+    }
+  }
+}
